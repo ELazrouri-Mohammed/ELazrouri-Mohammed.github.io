@@ -31,11 +31,11 @@
 /* One colour for each film: its line and its button */
 .colour .older { --tint: #ffdc4a; }
 .colour .best { --tint: #ffdc4a; --lineon: #ffb300; }
-.colour .client:nth-child(1) { --tint: #ff9a4d; --lineon: #ff6a1a; }
 .colour .client:nth-child(2) { --tint: #5fd2ff; --lineon: #0a5cff; }
-.colour .client:nth-child(3) { --tint: #5fe08f; --lineon: #00b84d; }
-.colour .client:nth-child(4) { --tint: #ffb0df; --lineon: #ff3d9a; }
-.colour .client:nth-child(5) { --tint: #c3adff; --lineon: #7a4dff; }
+.colour .client:nth-child(1) { --tint: #5fe08f; --lineon: #00b84d; }
+.colour .client:nth-child(4) { --tint: #ff9a4d; --lineon: #ff6a1a; }
+.colour .client:nth-child(5) { --tint: #ffb0df; --lineon: #ff3d9a; }
+.colour .client:nth-child(3) { --tint: #c3adff; --lineon: #7a4dff; }
 .colour .tools { --tint: #ffdc4a; --lineon: #000; }
 .colour .line:not(.on-dark) .done { stroke: var(--lineon, var(--blue)); }
 .colour .line:not(.on-dark) .dot { border-color: var(--lineon, var(--blue)); }
