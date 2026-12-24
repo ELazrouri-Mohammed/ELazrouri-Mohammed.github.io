@@ -49,22 +49,28 @@
 .colour .tools-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 27vw, 480px); align-items: center; gap: 24px clamp(24px, 4vw, 70px); }
 .colour .tools-head h2 { font-size: clamp(42px, 6.3vw, 116px); line-height: .97; letter-spacing: -.053em; }
 
-/* Contact: a burst behind the button, on white */
-.colour .end { z-index: 4; }
-.colour .blue { background: none; color: #000; clip-path: none !important; }
+/* The ending: shapes over the headline and in front of it, one large email button under it */
+.colour .end { z-index: 2; height: auto; }
+.colour .end-stage { position: relative; height: max(100svh, 640px); }
+.colour .blue { display: flex; flex-direction: column; align-items: center; background: none; color: #000; clip-path: none !important; padding: clamp(84px, 11vh, 130px) var(--m) clamp(22px, 4vh, 40px); text-align: center; }
 .colour .string { display: none; }
-.colour .foot { justify-content: flex-start; gap: 1.6em; }
-.colour .blue h2, .colour .foot, .colour .disc { z-index: 2; }
-.colour .disc { background: var(--lime); color: #000; scale: 1 !important; }
+.colour .blue .spot.last { order: 1; flex: 1 1 0; min-height: 0; width: 100%; max-width: 1560px; aspect-ratio: auto; margin-bottom: -2.2vw; pointer-events: none; }
+.colour .blue h2 { order: 2; position: static; margin: 0; max-width: none; font-size: clamp(56px, 8.5vw, 176px); line-height: .95; white-space: nowrap; }
+.colour .disc { order: 3; position: static; display: flex; width: auto; height: auto; aspect-ratio: auto; margin-top: clamp(24px, 4vh, 44px); padding: 0; border-radius: 99px; background: none; color: #000; scale: 1 !important; font-size: clamp(24px, 2.3vw, 38px); font-weight: 540; letter-spacing: -.04em; }
+.colour .disc span { width: auto; display: flex; align-items: center; height: 2.5em; padding: 0 1.15em .06em; border-radius: 99px; background: var(--lime); }
+.colour .disc i { display: grid; place-items: center; width: 2.5em; height: 2.5em; border-radius: 50%; background: var(--sky); transition: transform .6s var(--snap); }
+.colour .disc:hover i { transform: translateX(5px); }
+.colour .disc svg { width: 1.25em; fill: none; stroke: #000; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.colour .mail { order: 4; position: static; margin-top: clamp(16px, 2.4vh, 26px); font-size: clamp(18px, 1.4vw, 24px); }
+.colour .foot { order: 5; position: static; justify-content: center; gap: 1.6em; margin: clamp(24px, 5vh, 56px) 0 0; }
 .colour .disc:focus-visible, .colour :focus-visible { outline-color: #000; }
 .colour .theatre :focus-visible { outline-color: #fff; }
-.colour .spot.last { position: absolute; right: calc(var(--m) - clamp(160px, 15.5vw, 270px) * .7); bottom: calc(clamp(88px, 14vh, 150px) - clamp(160px, 15.5vw, 270px) * .7); width: calc(clamp(160px, 15.5vw, 270px) * 2.4); pointer-events: none; }
 
 @media (max-width: 860px) {
   .colour .client header { grid-template-columns: 1fr; }
   .colour .client header .spot { order: -1; width: min(58vw, 300px); margin-left: auto; margin-bottom: -7vw; }
-  .colour .disc { bottom: 225px; }
-  .colour .spot.last { bottom: calc(225px - clamp(160px, 15.5vw, 270px) * .7); }
+  .colour .blue h2 { font-size: clamp(44px, 14.4vw, 110px); white-space: normal; max-width: 6em; }
+  .colour .blue .spot.last { max-height: 105vw; margin-top: auto; margin-bottom: -3vw; }
   .colour .tools-head { grid-template-columns: 1fr; }
   .colour .tools-head .spot { order: -1; width: min(58vw, 300px); margin-left: auto; }
 }

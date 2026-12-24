@@ -245,20 +245,24 @@ const SCENES = {
       at(M.bar, PLASTIC, [a, a, b], x + (i === 0 ? .26 : i === 1 ? -.1 : 0), y, 0, 1, [0, 0, Math.PI / 2], i, [1.45, len * (i === 0 ? .78 : 1), 1.45], 1);
       keys.forEach(k => { const hit = still ? 0 : Math.max(0, 1 - Math.abs(px - k) / .13); at(M.key, PLASTIC, [C.yellow, C.yellow, C.orange], k, y, .35, .155 * (1 + .28 * smooth(hit)), [.28, .32 + hit * .9, 0], i, 0, 1); }); });
     at(M.rod, PLASTIC, [C.coral, C.coral, C.coral], px, .04, .7, .9, [0, 0, 0], 0, [.3, 1, .3], 1); at(M.ball, PLASTIC, [C.coral, C.coral, C.orange], px, .95, .7, .1, [0, 0, 0], 0, 0, 1); },
-  burst(at, time, s, q) { // the finale: q is how far the last part has been scrolled
-    const o = still ? 1 : q, g = land(part(o, 0, .3)), small = vw < 860 ? .25 : 1; at(M.star, PLASTIC, [C.yellow, C.pink, C.coral], 0, 0, 0, 1.12 * g, [0, 0, time * .05], -1); if (g <= 0) return;
-    [[.35, 2.1, C.sky, C.blue], [1.05, 1.75, C.lime, C.green], [1.62, 1.75, C.orange, C.yellow], [2.86, 2.2, C.violet, C.lilac], [3.2, 1.45, C.sky, C.mint], [4.05, 1.7, C.yellow, C.orange], [4.75, 1.9, C.rose, C.pink], [5.5, 2, C.green, C.lime]].forEach(([a, len, c1, c2], i) => { if (small < 1 && Math.sin(a) < -.5) return; const e = still ? 1 : snap(part(o, .12 + i * .018, .7 + i * .018)); if (e <= 0) return; const r = lerp(.3, 1.02, e); at(M.pin, PLASTIC, [c1, c1, c2], Math.cos(a) * r, Math.sin(a) * r, -.4, len * .8 * e * small, [0, 0, a - Math.PI / 2], -1, [1.5, 1, 1.5]); });
-    [["key", C.yellow, C.orange, 2.42, 1.62, .24], ["coin", C.pink, C.rose, 1.3, 1.85, .24], ["cursor", C.lime, C.green, 3.1, 2.6, .32], ["key", C.green, C.lime, 3.7, 1.95, .22], ["ball", C.coral, C.orange, 2.05, 1.55, .1], ["ball", C.sky, C.blue, 2.72, 1.95, .11], ["key", C.sky, C.blue, 2.97, 3.5, .2]].forEach(([m, c1, c2, a, r, z], i) => { const e = still ? 1 : snap(part(o, .2 + i * .02, .85 + i * .02)), k = still ? 1 : land(part(o, .2 + i * .02, .5 + i * .02)); if (k <= 0) return; at(M[m], PLASTIC, [c1, c1, c2], Math.cos(a) * r * e, Math.sin(a) * r * e, .5, z * k, [.4, -.4 + Math.sin(time * .6 + i) * .25 + (1 - e) * 5, .2], -1); }); },
+finale(at, time, s, W) { // the ending: a motion path over the headline, a keyframe at each end, and a play button that flies along it
+    const small = W < 1.5, X = W - (small ? .2 : .36), H = small ? 1.5 : 1.42, px = u => -Math.cos(u * Math.PI) * X, py = u => (small ? -.84 : -.66) + Math.sin(u * Math.PI) * H, n = small ? 17 : 27;
+    const c = wait(time, 6.4), u = still ? .5 : lerp(.18, .82, c < .5 ? morph(part(c, .04, .46)) : 1 - morph(part(c, .54, .96))), hues = [C.pink, C.coral, C.orange, C.yellow, C.lime, C.green, C.sky, C.blue, C.violet];
+    const hue = t => { const f = clamp(t) * (hues.length - 1), a = Math.min(hues.length - 2, Math.floor(f)); return hues[a].map((v, i) => lerp(v, hues[a + 1][i], f - a)); };
+    for (let i = 1; i < n; i++) { const t = i / n, k = lerp(t, smooth(t), .75), near = Math.max(0, 1 - Math.abs(k - u) / .13); at(M.ball, PLASTIC, [hue(k), hue(k), hue(k + .1)], px(k), py(k), -.2, (small ? .042 : .054) * (1 + .5 * smooth(near)), [0, 0, 0], 1 + t * 6, 0, 1); } // close together where it is slow, far apart where it is fast
+    [[0, C.pink, C.rose], [1, C.sky, C.blue]].forEach(([k, a, b]) => at(M.key, PLASTIC, [a, a, b], px(k), py(k), .5, small ? .25 : .29, [.28, (k ? -.4 : .4) + s, 0], 1 + k * 6, 0, 1));
+    const lean = -Math.cos(u * Math.PI) * -.5; at(M.play, PLASTIC, [C.coral, C.orange, C.yellow], px(u), py(u), .6, small ? .27 : .38, [.22 + s * .5, -.42 + lean, lean * .6], 5, 0, 1);
+    at(M.star, PLASTIC, [C.violet, C.pink, C.coral], small ? -.08 : -.06, small ? -.2 : -.2, -.3, small ? .5 : .74, [.18 + s * .3, -.25 + s, time * .12], 3, 0, 1);
+    at(M.cursor, PLASTIC, [C.lime, C.lime, C.green], small ? .2 : .52, small ? -.5 : -.56, .5, small ? .27 : .38, [.2, -.35 + s, 0], 5, 0, 1); },
 };
 const slots = $$("[data-scene]").map(el => ({ el, name: el.dataset.scene, in: 0 }));
-const end = document.querySelector(".end");
 function scenes(time, dt) {
   for (const s of slots) {
-    const r = s.el.getBoundingClientRect(), k = Math.min(r.width, r.height) / 2, x = r.left + r.width / 2, y = r.top + r.height / 2, reach = s.name === "burst" ? 9 : 1.4; if (!k || y < -k * reach || y > vh + k * reach) { if (y > vh + k * reach) s.in = 0; continue; }
-    if (y < vh * .93 + k * .2 || still) s.in += dt; if (s.in <= 0 && s.name !== "burst") continue;
-    const pos = clamp(1 - y / vh * 2, -1.4, 1.4), q = s.name === "burst" ? clamp((innerHeight * .62 - end.getBoundingClientRect().top) / (innerHeight * 1.35)) : 1; if (s.name === "burst") { s.q = s.q === undefined ? q : lerp(s.q, q, 1 - Math.exp(-9 * dt)); }
+    const r = s.el.getBoundingClientRect(), k = Math.min(r.width, r.height) / 2, x = r.left + r.width / 2, y = r.top + r.height / 2, reach = 1.4; if (!k || y < -k * reach || y > vh + k * reach) { if (y > vh + k * reach) s.in = 0; continue; }
+    if (y < vh * .93 + k * .2 || still) s.in += dt; if (s.in <= 0) continue;
+    const pos = clamp(1 - y / vh * 2, -1.4, 1.4);
     const at = (mesh, mat, cols, ax, ay, az, size, rot, order = 0, sq = 0, fixed = 0) => { const g = order < 0 || still ? 1 : land(part(s.in, order * .09, .7 + order * .09)); draw(mesh, mat, cols, x + ax * k, y - ay * k - (order > 0 && !fixed ? pos * -14 * order : 0), az * k + 200, size * k * g, fixed ? rot : [rot[0] + mouse.y * .16, rot[1] + mouse.x * .22 + (order < 0 ? 0 : (1 - snap(part(s.in, 0, 1.1))) * -2.2), rot[2]], { sq: sq || [1, 1, 1], reach: 2.6, k: k * .22 }); };
-    SCENES[s.name](at, still ? 0 : time, pos * .5, s.q);
+    SCENES[s.name](at, still ? 0 : time, pos * .5, r.width / r.height);
   }
 }
 
