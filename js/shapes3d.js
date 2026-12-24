@@ -205,6 +205,10 @@ const wait = (time, len) => time % len / len;
 const PRESETS = [[.396, .008, .016, .986], [.088, .864, .151, .873], [0, .634, .358, .984], [.864, .198, .849, .273]]; // Morph, Snap, Glide, Launch
 const arm = (at, x0, y0, x1, y1, thick, z, col) => at(M.rod, PLASTIC, [col, col, col], (x0 + x1) / 2, (y0 + y1) / 2, z, 1, [0, 0, Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2], 0, [thick / .1, Math.hypot(x1 - x0, y1 - y0) / 2, thick / .1], 1);
 const SCENES = {
+  rewind(at, time, s) { // the earlier projects: two arrows that press back in time, one after the other
+    const c = wait(time, 2.8), push = d => still ? 0 : c < .5 ? morph(part(c, .04 + d, .3 + d)) : 1 - land(part(c, .5 + d, .74 + d));
+    [[-.42, 0, C.pink, C.pink, C.rose, 0], [.44, .06, C.sky, C.blue, C.violet, 1]].forEach(([x, d, a, b, e, i]) => at(M.play, PLASTIC, [a, b, e], x - .15 * push(d), 0, i * -.3, .62, [.2 + s * .4, Math.PI - .38 + s * .6, 0], i));
+    at(M.key, PLASTIC, [C.yellow, C.yellow, C.orange], .72, .74, .3, .19, [.28, .35 + s, 0], 2, 0, 1); at(M.ball, PLASTIC, [C.lime, C.lime, C.green], -.74, -.66, .4, .13, [0, 0, 0], 2); },
   best(at, time, s) { // the best frames: a star with eight keyframes round it, each one jumping on its own beat of the track (160 bpm)
     const beat = still ? 0 : time / .75, n = Math.floor(beat), hit = still ? 0 : Math.exp(-5 * (beat - n));
     at(M.star, PLASTIC, [C.yellow, C.yellow, C.orange], 0, 0, 0, .56 * (1 + .05 * hit), [.18 + s * .3, -.3 + s * .7, still ? 0 : morph(beat - n) * TAU / 18 + n * TAU / 18], 0);

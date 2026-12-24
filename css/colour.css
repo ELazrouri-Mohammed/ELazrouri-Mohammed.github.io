@@ -29,6 +29,7 @@
 .colour .pill svg { width: 24px; fill: none; stroke: #000; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* One colour for each film: its line and its button */
+.colour .older { --tint: #ffdc4a; }
 .colour .best { --tint: #ffdc4a; --lineon: #ffb300; }
 .colour .client:nth-child(1) { --tint: #ff9a4d; --lineon: #ff6a1a; }
 .colour .client:nth-child(2) { --tint: #5fd2ff; --lineon: #0a5cff; }
@@ -68,7 +69,7 @@
   .colour .tools-head { grid-template-columns: 1fr; }
   .colour .tools-head .spot { order: -1; width: min(58vw, 300px); margin-left: auto; }
 }
-@media (max-width: 400px) { .colour .bar nav { gap: 5px; } .colour .bar nav a { padding: 8px 14px 9px; } }
+@media (max-width: 400px) { .colour .bar.past .bar-logo { padding: 12px 10px; margin-left: -10px; } .colour .bar-logo img { width: 76px; } .colour .bar nav { gap: 5px; } .colour .bar nav a { padding: 8px 14px 9px; } }
 
 /* Play buttons take the colour of their film */
 .colour .go { background: var(--tint); color: #000; }
