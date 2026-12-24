@@ -389,6 +389,7 @@ $$("[data-play]").forEach(b => b.addEventListener("click", () => {
 
 /* ---------- 6. Flick pad: hold, flick to a curve, let go ---------- */
 (() => {
+  if (!$(".pad")) return; // the tools are off the page, kept in not-shown/with-tools
   const pad = $(".pad"), cv = $("canvas", pad), c = cv.getContext("2d"), say = $("[aria-live]", pad);
   const set = [["Snap", "snap"], ["Glide", "glide"], ["Morph", "morph"], ["Hold", "hold"], ["Launch", "launch"], ["Drift", "drift"]].map(([name, k]) => ({ name, b: CURVES[k], f: bezier(...CURVES[k]) }));
   const linear = { name: "No ease", f: x => x };

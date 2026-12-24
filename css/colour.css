@@ -15,8 +15,7 @@
 .colour .bar nav { gap: 6px; }
 .colour .bar nav a { padding: 9px 17px 10px; border-radius: 99px; color: #000; line-height: 1.2; transition: transform .5s var(--snap); }
 .colour .bar nav a:nth-child(1) { background: var(--sky); }
-.colour .bar nav a:nth-child(2) { background: var(--lime); }
-.colour .bar nav a:nth-child(3) { background: var(--pink); }
+.colour .bar nav a:nth-child(2) { background: var(--pink); }
 .colour .bar nav a:hover { color: #000; transform: scale(1.05); }
 .colour .pill { background: var(--tint); color: #000; }
 .colour .pill:hover { background: var(--tint); transform: scale(1.035); }
@@ -74,3 +73,10 @@
 /* Play buttons take the colour of their film */
 .colour .go { background: var(--tint); color: #000; }
 .colour .lens > .go { background: var(--lime); }
+
+/* The 2024/2025 button: its shapes sit on top of it, in the middle */
+.colour .client.older header { align-items: center; gap: 0; margin-bottom: clamp(26px, 2.6vw, 42px); }
+.colour .client.older header p { margin-top: 10px; max-width: none; }
+.colour .client.older header .spot { order: -1; width: clamp(150px, 15vw, 260px); margin: 0 auto clamp(6px, 1vw, 16px); }
+.colour .client.older .name { padding: 0; }
+.colour .older > .pill:hover { transform: scale(1.02); }
